@@ -1,9 +1,9 @@
-﻿using P2.Models;
+using P2.Models.Dtos;
 
 namespace P2.Services.Interfaces
 {
     public interface IVotoService
     {
-        Task<Vote> CreateVote(Vote dto);
+        Task<VoteDto> CreateVote(CreateVoteDto dto);
     }
 }

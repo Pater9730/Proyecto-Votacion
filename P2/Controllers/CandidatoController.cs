@@ -1,8 +1,6 @@
-﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.EntityFrameworkCore;
-using P2.Models;
+using P2.Models.Dtos;
+using P2.Services.Interfaces;
 
 namespace P2.Controllers
 {
@@ -10,77 +8,44 @@ namespace P2.Controllers
     [ApiController]
     public class CandidatoController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly ICandidateService _candidateService;
 
-        public CandidatoController(AppDbContext context)
+        public CandidatoController(ICandidateService candidateService)
         {
-            _context = context;
+            _candidateService = candidateService;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            return Ok(await _context.Candidatos.ToListAsync());
-
+            return Ok(await _candidateService.GetAll());
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(int id)
         {
-            var candidato = await _context.Candidatos.FindAsync(id);
-
-            if (candidato == null)
-            {
-                return NotFound();
-            }
-            return Ok(candidato);
+            return Ok(await _candidateService.GetCandidateById(id));
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] Candidate candidato)
+        public async Task<IActionResult> Create([FromBody] CreateCandidateDto dto)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
-            _context.Candidatos.Add(candidato);
-            await _context.SaveChangesAsync();
+            var candidato = await _candidateService.CreateCandidate(dto);
             return Ok(candidato);
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, [FromBody] Candidate candidato)
+        public async Task<IActionResult> Update(int id, [FromBody] UpdateCandidateDto dto)
         {
-            if (id != candidato.Id)
-            {
-                return BadRequest();
-            }
-            if ( !await _context.Candidatos.AnyAsync(x => x.Id == id))
-            {
-                return NotFound();
-            }
-
-            _context.Candidatos.Update(candidato);
-            await _context.SaveChangesAsync();
-            return NoContent();
-
+            var candidato = await _candidateService.UpdateCandidate(id, dto);
+            return Ok(candidato);
         }
 
         [HttpDelete("{id}")]
-        public async Task <IActionResult> Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var candidato = await _context.Candidatos.FindAsync(id);
-
-            if (candidato == null)
-            {
-                return NotFound();
-            }
-
-            _context.Candidatos.Remove(candidato);
-            await _context.SaveChangesAsync();
+            await _candidateService.DeleteCandidate(id);
             return NoContent();
-
         }
     }
 }

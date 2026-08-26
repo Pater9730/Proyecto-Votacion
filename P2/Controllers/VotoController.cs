@@ -1,7 +1,6 @@
-﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using P2.Models;
+using P2.Models.Dtos;
+using P2.Services.Interfaces;
 
 namespace P2.Controllers
 {
@@ -9,29 +8,18 @@ namespace P2.Controllers
     [ApiController]
     public class VotoController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IVotoService _votoService;
 
-        public VotoController(AppDbContext context)
+        public VotoController(IVotoService votoService)
         {
-            _context = context;
+            _votoService = votoService;
         }
 
         [HttpPost]
-        public async Task <IActionResult> Create([FromBody] Vote voto)
+        public async Task<IActionResult> Create([FromBody] CreateVoteDto dto)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
-            if (!await _context.Candidatos.AnyAsync(j => j.Id == voto.CandidatoId))
-            {
-                return BadRequest("El candidato no existe");
-            }
-
-            _context.Votos.Add(voto);
-            await _context.SaveChangesAsync();
-            return Ok(voto);    
+            var voto = await _votoService.CreateVote(dto);
+            return Ok(voto);
         }
     }
 }

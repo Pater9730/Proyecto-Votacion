@@ -1,7 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using P2.Models;
+using P2.Services.Interfaces;
 
 namespace P2.Controllers
 {
@@ -9,56 +7,23 @@ namespace P2.Controllers
     [ApiController]
     public class ResultadosController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IResultsService _resultsService;
 
-        public ResultadosController(AppDbContext context)
+        public ResultadosController(IResultsService resultsService)
         {
-            _context = context;
+            _resultsService = resultsService;
         }
 
         [HttpGet("Ganador")]
         public async Task<IActionResult> GetWinner()
         {
-            var ganador = await _context.Candidatos.Select(p => new ResultsDto
-            {
-                Nombre = p.Nombre,
-                Id = p.Id,
-                TotalVotos = _context.Votos.Where(a => a.CandidatoId == p.Id).Count(),
-            })
-                .OrderByDescending(q => q.TotalVotos).FirstOrDefaultAsync();
-
-            if ( ganador == null)
-            {
-                return Ok("No hay votos registrados");
-            }
-            
-            return Ok(ganador);
+            return Ok(await _resultsService.GetWinner());
         }
 
         [HttpGet("{id}")]
-        public async Task <IActionResult> Get(int id)
+        public async Task<IActionResult> Get(int id)
         {
-            var candidato = await _context.Candidatos.Where(e => e.Id == id).Select(p => new ResultsDto
-            {
-                Nombre = p.Nombre,
-                Id = p.Id,
-                TotalVotos = _context.Votos.Count(a => a.CandidatoId == p.Id)
-            })
-                .FirstOrDefaultAsync();
-
-            if (candidato == null)
-            {
-                return NotFound("Candidato no encontrado.");
-            }
-                
-
-            return Ok(candidato);
-
+            return Ok(await _resultsService.GetByCandidateId(id));
         }
-        
-            
-            
-
-
     }
 }
