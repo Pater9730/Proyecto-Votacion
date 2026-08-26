@@ -30,8 +30,10 @@ namespace P2.Utilities.Mappings
         {
             return new CandidateDto
             {
+                Id = entity.Id,
                 Name = entity.Name,
                 LastName = entity.LastName,
+                Age = entity.Age,
                 Politicalparty = entity.Politicalparty
             };
         }

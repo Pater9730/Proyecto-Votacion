@@ -17,7 +17,7 @@ namespace P2.Services
         public async Task<ResultsDto> GetWinner()
         {
             var winner = await _resultsRepository.GetWinner();
-            if (winner is null)
+            if (winner is null || winner.TotalVotos == 0)
             {
                 throw new VotesException("No hay votos registrados");
             }
