@@ -1,7 +1,7 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using P1.Utilities.Middleware;
+using P2.Utilities.Middleware;
 using P2.Models;
 using P2.Repository;
 using P2.Repository.Interfaces;

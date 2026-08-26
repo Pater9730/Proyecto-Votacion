@@ -1,7 +1,7 @@
 ﻿
-using P1.Models.Response;
-using P1.Utilities.Exceptions;
-namespace P1.Utilities.Middleware;
+using P2.Models.Response;
+using P2.Utilities.Exceptions;
+namespace P2.Utilities.Middleware;
 
 public class ExceptionHandlingMiddleware(
     RequestDelegate next,

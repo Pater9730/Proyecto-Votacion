@@ -1,4 +1,4 @@
-﻿namespace P1.Models.Response;
+﻿namespace P2.Models.Response;
 
 public class Error
 {
