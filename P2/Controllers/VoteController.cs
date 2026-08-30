@@ -9,11 +9,11 @@ namespace P2.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [Authorize]
-    public class VotoController : ControllerBase
+    public class VoteController : ControllerBase
     {
         private readonly IVoteService _votoService;
 
-        public VotoController(IVoteService votoService)
+        public VoteController(IVoteService votoService)
         {
             _votoService = votoService;
         }

@@ -7,11 +7,11 @@ namespace P2.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [Authorize]
-    public class ResultadosController : ControllerBase
+    public class ResultsController : ControllerBase
     {
         private readonly IResultsService _resultsService;
 
-        public ResultadosController(IResultsService resultsService)
+        public ResultsController(IResultsService resultsService)
         {
             _resultsService = resultsService;
         }

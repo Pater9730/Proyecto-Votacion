@@ -8,11 +8,11 @@ namespace P2.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [Authorize]
-    public class CandidatoController : ControllerBase
+    public class CandidateController : ControllerBase
     {
         private readonly ICandidateService _candidateService;
 
-        public CandidatoController(ICandidateService candidateService)
+        public CandidateController(ICandidateService candidateService)
         {
             _candidateService = candidateService;
         }

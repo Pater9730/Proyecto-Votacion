@@ -24,7 +24,7 @@ namespace P2.Services
             var existente = await _userManager.FindByEmailAsync(dto.Email);
             if (existente is not null)
             {
-                throw new VotesException("Ya existe un usuario registrado con ese correo");
+                throw new VotesException("There is already a user registered with that email address.");
             }
 
             var usuario = new Usuario
@@ -56,9 +56,8 @@ namespace P2.Services
             var usuario = await _userManager.FindByEmailAsync(dto.Email);
             if (usuario is null || !await _userManager.CheckPasswordAsync(usuario, dto.Password))
             {
-                // Mismo mensaje para "no existe" y "clave incorrecta": evita que alguien
-                // use el endpoint para averiguar qué correos están registrados.
-                throw new VotesException("Correo o contraseña incorrectos");
+                
+                throw new VotesException("Incorrect email or password.");
             }
 
             var (token, expiresAt) = _tokenService.GenerateToken(usuario);
