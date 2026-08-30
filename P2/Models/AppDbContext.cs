@@ -11,6 +11,18 @@ namespace P2.Models
 
         public DbSet<Candidate> Candidatos { get; set; }
         public DbSet<Vote> Votos { get; set; }
-        
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+
+            // Un usuario solo puede tener un voto registrado.
+            builder.Entity<Vote>()
+                .HasIndex(v => v.UserId)
+                .IsUnique();
+        }
+
     }
+
+
 }

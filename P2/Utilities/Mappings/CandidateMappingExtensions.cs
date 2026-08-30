@@ -12,7 +12,7 @@ namespace P2.Utilities.Mappings
                 Name = dto.Name,
                 LastName = dto.LastName,
                 Age = dto.Age,
-                Politicalparty = dto.Politicalparty,
+                PoliticalParty = dto.PoliticalParty,
                 DocumentNumber = dto.DocumentNumber
             };
         }
@@ -22,7 +22,7 @@ namespace P2.Utilities.Mappings
             entity.Name = dto.Name;
             entity.LastName = dto.LastName;
             entity.Age = dto.Age;
-            entity.Politicalparty = dto.Politicalparty;
+            entity.PoliticalParty = dto.PoliticalParty;
             entity.DocumentNumber = dto.DocumentNumber;
         }
 
@@ -34,7 +34,7 @@ namespace P2.Utilities.Mappings
                 Name = entity.Name,
                 LastName = entity.LastName,
                 Age = entity.Age,
-                Politicalparty = entity.Politicalparty
+                PoliticalParty = entity.PoliticalParty
             };
         }
     }

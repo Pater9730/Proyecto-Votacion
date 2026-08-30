@@ -18,7 +18,7 @@ namespace P2.Validators
             RuleFor(x => x.Age)
                 .GreaterThanOrEqualTo(18).WithMessage("El candidato debe ser mayor de edad");
 
-            RuleFor(x => x.Politicalparty)
+            RuleFor(x => x.PoliticalParty)
                 .NotEmpty().WithMessage("El partido político es obligatorio")
                 .MaximumLength(100).WithMessage("El partido político no puede superar los 100 caracteres");
 

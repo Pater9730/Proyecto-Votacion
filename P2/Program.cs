@@ -1,13 +1,19 @@
 using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using P2.Utilities.Middleware;
+using Microsoft.IdentityModel.Tokens;
 using P2.Models;
 using P2.Repository;
 using P2.Repository.Interfaces;
 using P2.Services;
 using P2.Services.Interfaces;
+using P2.Services.Interfaces.P2.Utilities.Jwt;
+using P2.Services.P2.Utilities.Jwt;
 using P2.Utilities.Filters;
+using P2.Utilities.Jwt;
+using P2.Utilities.Middleware;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("Connection")));
@@ -26,7 +32,28 @@ builder.Services.AddIdentity<Usuario, Rol>(options =>
 .AddDefaultTokenProviders();
 
 // Add services to the container.
-builder.Services.AddAuthentication();
+var jwtSettings = builder.Configuration.GetSection("Jwt").Get<JwtSettings>() ?? new JwtSettings();
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
+
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = jwtSettings.Issuer,
+        ValidAudience = jwtSettings.Audience,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key))
+    };
+});
 builder.Services.AddAuthorization();
 
 
@@ -34,9 +61,10 @@ builder.Services.AddScoped<ICandidateRepository, CandidateRepository>();
 builder.Services.AddScoped<IVoteRepository, VoteRepository>();
 builder.Services.AddScoped<IResultsRepository, ResultsRepository>();
 builder.Services.AddScoped<ICandidateService, CandidateService>();
-builder.Services.AddScoped<IVotoService, VoteService>();
+builder.Services.AddScoped<IVoteService, VoteService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IResultsService, ResultsService>();
+builder.Services.AddScoped<ITokenService, TokenService>();
 
 builder.Services.AddControllers(options =>
 {

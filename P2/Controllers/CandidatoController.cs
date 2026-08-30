@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using P2.Models.Dtos;
 using P2.Services.Interfaces;
@@ -6,6 +7,7 @@ namespace P2.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class CandidatoController : ControllerBase
     {
         private readonly ICandidateService _candidateService;

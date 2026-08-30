@@ -1,4 +1,5 @@
-﻿using P2.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using P2.Models;
 using P2.Repository.Interfaces;
 
 namespace P2.Repository
@@ -16,6 +17,11 @@ namespace P2.Repository
             await _context.SaveChangesAsync();
             return vote;
 
+        }
+
+        public async Task<bool> HasUserVoted(int userId)
+        {
+            return await _context.Votos.AnyAsync(v => v.UserId == userId);
         }
 
     }

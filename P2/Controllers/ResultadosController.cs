@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using P2.Services.Interfaces;
 
@@ -5,6 +6,7 @@ namespace P2.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ResultadosController : ControllerBase
     {
         private readonly IResultsService _resultsService;

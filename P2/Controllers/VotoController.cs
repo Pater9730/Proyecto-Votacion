@@ -1,16 +1,19 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using P2.Models.Dtos;
 using P2.Services.Interfaces;
+using System.Security.Claims;
 
 namespace P2.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class VotoController : ControllerBase
     {
-        private readonly IVotoService _votoService;
+        private readonly IVoteService _votoService;
 
-        public VotoController(IVotoService votoService)
+        public VotoController(IVoteService votoService)
         {
             _votoService = votoService;
         }
@@ -18,7 +21,8 @@ namespace P2.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateVoteDto dto)
         {
-            var voto = await _votoService.CreateVote(dto);
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var voto = await _votoService.CreateVote(dto , userId);
             return Ok(voto);
         }
     }

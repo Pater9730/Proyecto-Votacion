@@ -4,7 +4,7 @@ namespace P2.Services.Interfaces
 {
     public interface ILoginService
     {
-        Task Register(RegisterDto dto);
-        Task Login(LoginDto dto);
+        Task<AuthDto> Register(RegisterDto dto);
+        Task<AuthDto> Login(LoginDto dto);
     }
 }
